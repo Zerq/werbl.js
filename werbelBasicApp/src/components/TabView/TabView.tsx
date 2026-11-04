@@ -1,7 +1,8 @@
 import { BaseComponent } from "../../libs/worbl/BaseComponent.js";
 import { Component } from "../../libs/worbl/Component.js";
-import { React,Fragment, AnyElement } from "../../libs/worbl/JSX.js";
+import { React,Fragment } from "../../libs/worbl/JSX.js";
 import { Header } from "../../libs/worbl/CSS.js";
+import { AnyElement } from "../../libs/worbl/types.js";
 
 @Header(<style id="TabView.css" type="text/css">{`.TabView {
     display: flex;

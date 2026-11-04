@@ -1,8 +1,9 @@
 import { Component } from "../../libs/worbl/Component.js";
 import { /*Header,*/ CSS } from "../../libs/worbl/CSS.js";
-import { AnyElement, React } from "../../libs/worbl/JSX.js"//[[ts]]
+import { React } from "../../libs/worbl/JSX.js"//[[ts]]
 import { BaseComponent } from "../../libs/worbl/BaseComponent.js";
 import {  ReactElement, ReactSVGElement } from 'react';
+import { AnyElement } from "../../libs/worbl/types.js";
  
 
 export interface LinkLike {

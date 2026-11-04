@@ -1,6 +1,6 @@
 import { BaseComponent } from "../../libs/worbl/BaseComponent.js";
 import { Component } from "../../libs/worbl/Component.js";
-import { React, Fragment, AnyElement } from "../../libs/worbl/JSX.js";
+import { React, Fragment } from "../../libs/worbl/JSX.js";
 import { CSS } from "../../libs/worbl/CSS.js";
 
 export function Frame(): Promise<void> {
@@ -12,6 +12,7 @@ export function Frame(): Promise<void> {
 }
 
 import { type ListView, IconSouceLikeLike, IconLike, ListViewRenderMode, FieldGetter, IconMetaDataLike } from "../ListView/ListView.js";
+import { AnyElement } from "../../libs/worbl/types.js";
 
 
 type FsType = "File" | "Directory";

@@ -6,7 +6,7 @@ import "./libs/worbl/Router.js";
 import "./libs/worbl/JSX.js"
 import "./libs/worbl/Serializer.js"
 
-import { React, Fragment, AnyElement } from "./libs/worbl/JSX.js"
+import { React, Fragment } from "./libs/worbl/JSX.js"
  
 import { CSS } from "./libs/worbl/CSS.js"
 
@@ -29,7 +29,7 @@ import "./Views/ListViewTest/ListViewTest.js";
 import "./Views/Test/TestView.js";
 
 
-import { IRouter } from "./libs/worbl/types.js";
+import { AnyElement, IRouter } from "./libs/worbl/types.js";
 
 @CSS("/layout.css")
 @Component("my-app")

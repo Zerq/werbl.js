@@ -1,4 +1,4 @@
-import { LinkLike } from "./Components/NavMenu/NavMenu.js";
+import { LinkLike } from "../../components/NavMenu/NavMenu.js";
 import { IOC } from "./IOC.js";
 import { React } from "./JSX.js";
 import { BaseComponent } from "./BaseComponent.js";
@@ -30,11 +30,11 @@ export abstract class BasicAppRoot extends BaseComponent<unknown> {
 
     public renderView(view: string, params: { [name: string]: any }, children: Array<string | HTMLElement>) {
         const result = this.#componentRegistry.CreateElement(view, params, children);
-
-        if (this.Container.querySelector("main") != undefined) {
-            this.Container.querySelector("main").innerHTML = "";
+        const main = (this.Container as HTMLElement).querySelector("main") ;
+        if (main && result) {
+            main.innerHTML = "";
             result.Render();
-            this.Container.querySelector("main").appendChild(result.Container);
+            main.appendChild(result.Container as Node);
         }
     }
 

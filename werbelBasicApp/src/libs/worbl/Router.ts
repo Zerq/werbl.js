@@ -10,7 +10,7 @@ export class Router implements IRouter {
 
     private componentRegistry = IOC.Instance.Service(IComponentRegistry);
 
-    private Parse(format: string, data: string): ParamsObj|undefined {
+    private Parse(format: string, data: string): ParamsObj | undefined {
         const rex = /({([^^}]*)})(.?)/g;
         const formatRex = new RegExp(format.replace(rex, "(?<$2>[^\\$3])$3").replace("[^\\]", ".*"), "g");
         const matches = formatRex.exec(data)
@@ -21,58 +21,64 @@ export class Router implements IRouter {
 
 
     public HasMatch(hash: string): boolean {
-        const keys =  Array.from(this.routeMappings.keys());
-        for (let x in keys){
+        const keys = Array.from(this.routeMappings.keys());
+        for (let x in keys) {
             let key = keys[x];
 
             const parsed = key.replaceAll(/({([^^}]*)})(.?)/g, "(?<$2>.*)");
-            
+
             const leftOvers = hash.replace(new RegExp(parsed), "");
 
-            if (leftOvers === ""){ //new RegExp(parsed).test(hash)) {
+            if (leftOvers === "") { //new RegExp(parsed).test(hash)) {
                 const route = this.routeMappings.get(key);
                 const func = route?.func;
 
-                if (func) { 
-                  return true;
+                if (func) {
+                    return true;
                 }
-                else {                    
-                    if (route=== undefined){
-                       return false;
+                else {
+                    if (route === undefined) {
+                        return false;
                     }
                     return true;
                 }
             }
         }
+        return false;
     }
 
     public HandleRoute(hash: string) {
-        const keys =  Array.from(this.routeMappings.keys());
-        for (let x in keys){
+        const keys = Array.from(this.routeMappings.keys());
+        for (let x in keys) {
             let key = keys[x];
 
             const parsed = key.replaceAll(/({([^^}]*)})(.?)/g, "(?<$2>.*)");
             const leftOvers = hash.replace(new RegExp(parsed), "");
-            
+
             if (leftOvers === "") {
                 const params = this.Parse(key, hash);
                 const route = this.routeMappings.get(key);
                 const func = route?.func;
 
-                if (func) {void
+                if (func) {
+                    void
                     func(params ? params : {});
                     break;
                 }
-                else {                    
-                    if (route=== undefined){
+                else {
+                    if (route === undefined) {
                         throw new Error("Route not defined");
                     }
+
                     const tag = this.componentRegistry.GetTagByCtrName(route.ctrName);
-                    this.defaultRouteHandler?.(tag, params ? params : {});
-                    break;
+                    if (tag) {
+                        this.defaultRouteHandler?.(tag, params ? params : {});
+                        break;
+                    }
                 }
             }
         }
+
     };
 
     public routeMappings: Map<string, Routmappinng> = new Map();

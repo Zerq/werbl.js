@@ -1,7 +1,8 @@
 import { CSS } from "../../libs/worbl/CSS.js";
 import { Component } from "../../libs/worbl/Component.js";
 import { BaseComponent } from "../../libs/worbl/BaseComponent.js";
-import { AnyElement, React } from "../../libs/worbl/JSX.js";
+import { React } from "../../libs/worbl/JSX.js";
+import { AnyElement } from "../../libs/worbl/types.js";
 
 @CSS("./FormatCode.css", import.meta)
 @Component("format-code")

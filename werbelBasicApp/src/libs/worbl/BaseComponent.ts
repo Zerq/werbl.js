@@ -1,6 +1,6 @@
 import { IOC } from "./IOC.js";
 import { PsudoInterface } from "./PsudoInterface.js";
-import { BaseComponentLike, Ctr, IComponentRegistry } from "./types.js";
+import { AnyElement, BaseComponentLike, Ctr, IComponentRegistry } from "./types.js";
 
 /**
  * @param queryString selector must point to a valid components container element
@@ -12,7 +12,7 @@ export function GetComponent<T>(queryString: string) {
 
 export abstract class BaseComponent<T> implements BaseComponentLike<T> {
     public Model!: T;
-    #container: HTMLElement;
+    #container: AnyElement;
 
     #id: string | undefined;
 
@@ -28,7 +28,7 @@ export abstract class BaseComponent<T> implements BaseComponentLike<T> {
         this.#id = val;
     }
 
-    public get Container(): HTMLElement {
+    public get Container(): AnyElement {
         return this.#container;
     }
 
@@ -40,15 +40,15 @@ export abstract class BaseComponent<T> implements BaseComponentLike<T> {
     public IsInitialized: boolean = false;
 
 
-    protected children: Array<string | HTMLElement> =[];
+    protected children: Array<AnyElement> =[];
 
-    SetChildren(children: Array<string | HTMLElement>): void {
+    SetChildren(children: Array<AnyElement>): void {
         this.children = children;
     }
 
-    protected abstract makeContainer(): HTMLElement;
+    protected abstract makeContainer(): AnyElement;
 
-    protected makeContainerDefault(ctr: Ctr<BaseComponent<any>>, params: { tagType?: string; class?: string; } = { tagType: undefined, class: undefined }): HTMLElement {
+    protected makeContainerDefault(ctr: Ctr<BaseComponent<any>>, params: { tagType?: string; class?: string; } = { tagType: undefined, class: undefined }): AnyElement {
         this.Id = crypto.randomUUID();;
         const componentRegistry = IOC.Instance.Service(IComponentRegistry);
 
@@ -75,10 +75,10 @@ export abstract class BaseComponent<T> implements BaseComponentLike<T> {
     public baseSetParam(name: string, value: any) {
 
     }
-    protected abstract View(): HTMLElement;
+    protected abstract View(): AnyElement;
 
     public readonly RenderAsync = async () => {
-        this.#container.innerHTML = "";
+        (this.#container as HTMLElement).innerHTML = "";
 
         const view = await (this as unknown as AsyncRenderLike).ViewAsync?.() ?? undefined;
 
@@ -88,7 +88,7 @@ export abstract class BaseComponent<T> implements BaseComponentLike<T> {
 
 
         if (view !== null) {
-            this.#container.appendChild(view);
+            (this.#container as HTMLElement).appendChild(view as Node);
         }
 
         requestAnimationFrame(() => {
@@ -97,10 +97,10 @@ export abstract class BaseComponent<T> implements BaseComponentLike<T> {
     }
 
     public Render() {
-        this.#container.innerHTML = "";
+        (this.#container as HTMLElement).innerHTML = "";
         const view = this.View();
         if (view !== null) {
-            this.#container.appendChild(view);
+            (this.#container as HTMLEmbedElement).appendChild(view as Node);
         }
         requestAnimationFrame(() => {
            (this as unknown as PostRenderLike).postRender?.();
@@ -109,7 +109,7 @@ export abstract class BaseComponent<T> implements BaseComponentLike<T> {
 }
 
 export interface AsyncRenderLike {
-    readonly ViewAsync: () => Promise<HTMLElement>;
+    readonly ViewAsync: () => Promise<AnyElement>;
 }
 
 

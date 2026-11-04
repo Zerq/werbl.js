@@ -1,11 +1,11 @@
 import { BaseComponent } from "../../libs/worbl/BaseComponent.js";
 import { Component } from "../../libs/worbl/Component.js";
-import { AnyElement, React } from "../../libs/worbl/JSX.js";
+import { React } from "../../libs/worbl/JSX.js";
 import { Route } from "../../libs/worbl/Router.js";
 import { CSS } from "../../libs/worbl/CSS.js";
 import { PsudoInterface } from "../../libs/worbl/PsudoInterface.js";
 import { IOC, RegisterService } from "../../libs/worbl/IOC.js";
-import { Ctr, ISerializer } from "../../libs/worbl/types.js";
+import { AnyElement, Ctr, ISerializer } from "../../libs/worbl/types.js";
 
 export function RegisterHandler<T>(handler: (obj: any) => T) {
     return (ctor: Ctr<T>) => {

@@ -1,7 +1,8 @@
 import { BaseComponent } from "../../libs/worbl/BaseComponent.js";
 import { Component } from "../../libs/worbl/Component.js";
-import { AnyElement, React } from "../../libs/worbl/JSX.js";
+import { React } from "../../libs/worbl/JSX.js";
 import { Route } from "../../libs/worbl/Router.js";
+import { AnyElement } from "../../libs/worbl/types.js";
 
 @Route("#components")
 @Route("#components/{tab}")
