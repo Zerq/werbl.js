@@ -14,7 +14,7 @@ propLib(){
 }
 
 echo "---starting installation---"
-propLib
+#propLib
 install_template "./werbelBasicApp"
 #install_template "./werblEsBuildInline"
 #install_template "./werblEsBuild"
