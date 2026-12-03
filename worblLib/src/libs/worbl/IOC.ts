@@ -1,5 +1,5 @@
-import { PsudoInterface } from "./PsudoInterface.js";//[[ts]]
-import { AbsCtr, Ctr } from "./types.js";//[[ts]]
+import { PsudoInterface } from "./PsudoInterface.js";
+import type { AbsCtr, Ctr } from "./Types.js";
 
 export function RegisterService<A>(abs: AbsCtr<A>, ...params: unknown[]) {
     return (ctor: Ctr<A>) => {

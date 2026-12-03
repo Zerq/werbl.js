@@ -1,0 +1,15 @@
+
+{
+"$schema": "http://json.schemastore.org/template",
+"author": "The Confusiarch",
+"classifications": ["omnicatz", "werbl", "vite"],
+"identity": "Omnicatz.Werbl.vite",
+"name": "Omnicatz Werbl vite",
+"shortName": "werblvite",
+"sourceName": "$safeprojectname$",
+"tags": {
+    "language": "C# & Typescript",
+    "type": "project"
+},
+"description": "A low dependency SPA solution using dotnet and typescript with react style templates routing and a component model. this version run on vite to allow npm imports"
+}

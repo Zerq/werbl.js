@@ -1,12 +1,14 @@
-import { React } from "./JSX.js";//[[ts]]
-import { BaseComponent } from "./BaseComponent.js";//[[ts]]
-import { Ctr } from "./types.js";//[[ts]]
-import { CSSProperties, ReactElement, ReactNode } from "react";
+import { React } from "./JSX.js";
+import { BaseComponent } from "./BaseComponent.js";
+import { type AnyElement, type Ctr } from "./Types.js";
 
 
-
-export function Header<V, T extends BaseComponent<V>>(element:ReactNode) {
+export function Header<V, T extends BaseComponent<V>>(element: AnyElement) {
     return (ctor: Ctr<T>) => {
+        if (ctor == null) {
+            throw new Error("no instance?");
+        }
+
         const elm = element as unknown as HTMLElement;
         const possiblecss = document.getElementById(elm.id);
         if (!possiblecss) {
@@ -16,9 +18,12 @@ export function Header<V, T extends BaseComponent<V>>(element:ReactNode) {
 }
 
 export function CSS<V, T extends BaseComponent<V>>(href: string, meta?: ImportMeta) {
-
     if (!meta || !meta.resolve) {
         return (ctor: Ctr<T>) => {
+            if (ctor == null) {
+                throw new Error("no instance?");
+            }
+
             const possiblecss = document.querySelectorAll(`link[rel="stylesheet"][href="{href}"]`);
             if (possiblecss.length === 0) {
                 document.head.appendChild(<link rel="stylesheet" href={location.origin + href} />);
@@ -28,8 +33,12 @@ export function CSS<V, T extends BaseComponent<V>>(href: string, meta?: ImportMe
 
     const url = (meta as any).resolve(href) as string;
 
-    if (url.startsWith("http")){
+    if (url.startsWith("http")) {
         return (ctor: Ctr<T>) => {
+            if (ctor == null) {
+                throw new Error("no instance?");
+            }
+
             const possiblecss = document.querySelectorAll(`link[rel="stylesheet"][href="{url}"]`);
             if (possiblecss.length === 0) {
                 document.head.appendChild(<link rel="stylesheet" href={url} />);
@@ -38,9 +47,16 @@ export function CSS<V, T extends BaseComponent<V>>(href: string, meta?: ImportMe
     }
 
     return (ctor: Ctr<T>) => {
+        if (ctor == null) {
+            throw new Error("no instance?");
+        }
+
+
         const possiblecss = document.querySelectorAll(`link[rel="stylesheet"][href="{href}"]`);
         if (possiblecss.length === 0) {
             document.head.appendChild(<link rel="stylesheet" href={href} />);
         }
     };
 }
+
+
