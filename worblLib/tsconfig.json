@@ -13,11 +13,9 @@
         "outDir": "./dist",
         "allowJs": true,
         "strictNullChecks": false,
-        "noEmit": true,
+         "noEmit": false,
         "lib": [
-            "ES2022",
-            "ES2022.RegExp",
-            "ES2020.String",
+          "ES2024",
             "DOM"
         ], //here we specify what intelicense we want... DOM means we want a page dom model.. if we where doing nodejs that would be unessesary... also specifying the latest ecmascript verison        
         "skipLibCheck": true

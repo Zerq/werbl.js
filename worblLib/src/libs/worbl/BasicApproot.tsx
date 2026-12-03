@@ -1,13 +1,13 @@
-import { LinkLike } from "./Components/NavMenu/NavMenu.js";//[[tsx]]
-import { IOC } from "./IOC.js";//[[ts]]
-import { React } from "./JSX.js";//[[ts]]
-import { BaseComponent } from "./BaseComponent.js";//[[ts]]
-import { IComponentRegistry, IRouter } from "./types.js";//[[ts]]
+import type { LinkLike } from "./Types.js";
+import { IOC } from "./IOC.js";
+import { React } from "./JSX.js";
+import { BaseComponent } from "./BaseComponent.js";
+import { IComponentRegistry, IRouter } from "./PsudoTypes.js";
 
 export abstract class BasicAppRoot extends BaseComponent<unknown> {
     public constructor() {
         super();
-        window.addEventListener("hashchange", e => {
+        window.addEventListener("hashchange", () => {
             this.#router.HandleRoute(location.hash);
         });
 
@@ -15,10 +15,11 @@ export abstract class BasicAppRoot extends BaseComponent<unknown> {
 
     public get router(): IRouter {
         return this.#router;
+    
     }
 
-    #router = IOC.Instance.Service(IRouter);
-    #componentRegistry = IOC.Instance.Service(IComponentRegistry);
+    #router:IRouter = IOC.Instance.Service(IRouter);
+    #componentRegistry = IOC.Instance.Service<IComponentRegistry>(IComponentRegistry);
 
     protected setInitialView(view: string) {
         requestAnimationFrame(() => {
@@ -30,11 +31,11 @@ export abstract class BasicAppRoot extends BaseComponent<unknown> {
 
     public renderView(view: string, params: { [name: string]: any }, children: Array<string | HTMLElement>) {
         const result = this.#componentRegistry.CreateElement(view, params, children);
-
-        if (this.Container.querySelector("main") != undefined) {
-            this.Container.querySelector("main").innerHTML = "";
+        const main = (this.Container as HTMLElement).querySelector("main") ;
+        if (main && result) {
+            main.innerHTML = "";
             result.Render();
-            this.Container.querySelector("main").appendChild(result.Container);
+            main.appendChild(result.Container as Node);
         }
     }
 
@@ -45,5 +46,5 @@ export abstract class BasicAppRoot extends BaseComponent<unknown> {
         return <div class="appContainer" id={this.Id}></div>;
     }
 
-    public SetParam(name: string, value: any) { }
+    public abstract SetParam(name: string, value: any):void;
 }
