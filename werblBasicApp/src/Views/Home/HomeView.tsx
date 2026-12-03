@@ -1,9 +1,6 @@
-import { BaseComponent } from "../../libs/worbl/BaseComponent.js";
-import { Component } from "../../libs/worbl/Component.js";
-import { React } from "../../libs/worbl/JSX.js";
-import { Route } from "../../libs/worbl/Router.js";
-import { CSS } from "../../libs/worbl/CSS.js";
-import { AnyElement } from "../../libs/worbl/types.js";
+ 
+import { React, BaseComponent, Component, Route, CSS } from "@werbl"
+import type { AnyElement } from "@werbl";
 
 type TestTypeItem = { burklax: number, blarg: boolean, splarg: string };
 
@@ -59,7 +56,7 @@ export class HomeView extends BaseComponent<TestType> {
                     <li>
                         <strong>JSX factory: this is basically a function.</strong>
 
-                        <format-code text={`function JSX(tag: string, attributes: { [name: string]: any; }; , ...children: Array&lt;string | number | boolean | bigint | Date | HTMLElement&gt;)`} ></format-code>
+                        <format-code text={`function JSX(tag: string, attributes: { [name: string]: any; }; , ...children: Array<string | number | boolean | bigint | Date | HTMLElement>)`} ></format-code>
 
                         if configured propery typescript will translate tsx templates into calls for this function.
                         <br />
@@ -188,8 +185,8 @@ export class testComponent extends BaseComponent<{ name?: string, age?: number }
 
     protected View(): HTMLElement {
         return <> // <-- use a fragment here since this is getting grouped under the container defined in makeContainer
-          Name: <input value={this.Model.name} /><br/>
-          Age: <input value={this.Model.age} />
+          Name: <input aria-label="name" value={this.Model.name} /><br/>
+          Age: <input aria-label="age" value={this.Model.age} />
         </>;
     }
 }

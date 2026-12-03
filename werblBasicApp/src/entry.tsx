@@ -1,50 +1,39 @@
+import { IOC,React,CSS,Component,BasicAppRoot, LinkLike } from "@werbl";
+import { AnyElement,IRouter } from "@werbl";
 
-import { IOC } from "./libs/worbl/IOC.js";
 import "./libs/worbl/MetaData.js";
 import "./libs/worbl/ComponentRegistry.js";
 import "./libs/worbl/Router.js";
-import "./libs/worbl/JSX.js"
 import "./libs/worbl/Serializer.js"
 
-import { React, Fragment } from "./libs/worbl/JSX.js"
- 
-import { CSS } from "./libs/worbl/CSS.js"
-
-import { Component } from "./libs/worbl/Component.js";
 import "./components/NavMenu/NavMenu.js";
 import "./components/Box/Box.js";
 import "./components/TabView/TabView.js";
 import "./components/ListView/ListView.js";
 import "./components/FileBrowser/FileBrowser.js";
 
-import { LinkLike, LogoPosition, BrandingDisplayMode, TitleSize } from "./components/NavMenu/NavMenu.js";
+import { LogoPosition, BrandingDisplayMode, TitleSize } from "./components/NavMenu/NavMenu.js";
 
 import "./components/FormatCode/FormatCode.js";
-
-import { BasicAppRoot } from "./libs/worbl/BasicApproot.js";
 import "./Views/Home/HomeView.js";
 import "./Views/Components/ComponentsView.js";
-import "./Views/NameSpaceShifting/NameSpaceShifting.js";
 import "./Views/ListViewTest/ListViewTest.js";
 import "./Views/Test/TestView.js";
 
-
-import { AnyElement, IRouter } from "./libs/worbl/types.js";
-
-@CSS("/layout.css")
+@CSS("./layout.css", import.meta)
 @Component("my-app")
 export class AppComponent extends BasicAppRoot {
     public Route(router: IRouter) {
+        console.log(router);
     }
+
 
     protected menuItems: LinkLike[] =
         [
             { Name: "Home", Url: "#home" },
             { Name: "Tests", Url: "#test" },
-            { Name: "Namespace changing", Url: "#changens" },
             { Name: "Components", Url: "#components" },
             { Name: "ListViewtest", Url: "#listview" },
-
             {
                 Name: "Invert", action: (e: Event) => {
                     e.preventDefault();
@@ -74,6 +63,13 @@ export class AppComponent extends BasicAppRoot {
             this.renderView(tag, params, []);
         };
     }
+
+    public SetParam(/*name: string, value: any*/):void{
+        if (this.IsInitialized){
+            this.Render();
+        }
+    }
+
 
     protected View(): AnyElement {
         const displaymode: BrandingDisplayMode = "IconOnly"

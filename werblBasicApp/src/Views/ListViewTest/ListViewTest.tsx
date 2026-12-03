@@ -1,20 +1,18 @@
-import { React } from "../../libs/worbl/JSX.js";
-import { BaseComponent, GetComponent } from "../../libs/worbl/BaseComponent.js";
-import { Route } from "../../libs/worbl/Router.js";
-import { FieldGetter, IconLike, IconSouceLikeLike } from "../../components/ListView/ListView.js";
-import { ListViewRenderMode } from '../../components/ListView/ListView.js';
-import { Component } from "../../libs/worbl/Component.js";
-import { type ListView } from "../../components/ListView/ListView.js";
+import { React,BaseComponent, GetComponent, Route, Component } from "@werbl";
+import { FieldGetter, IconLike, IconSouceLikeLike } from "_/components/ListView/ListView.js";
+import { ListViewRenderMode } from '_/components/ListView/ListView.js';
+
+import { type ListView } from "_/components/ListView/ListView.js";
 
 import { ChangeEvent } from "react";
-import { DirectoryInfoLike, FileBrowser, Frame } from "../../components/FileBrowser/FileBrowser.js";
-import { AnyElement } from "../../libs/worbl/types.js";
+import { DirectoryInfoLike, FileBrowser, Frame } from "_/components/FileBrowser/FileBrowser.js";
+import { AnyElement } from "_/libs/worbl/Types.js";
 
 
 export class IconList123 implements IconSouceLikeLike {
     Icons: Map<string, IconLike> = new Map();
-    GetIcon(key: string): Promise<IconLike> {
-        return new Promise((resolve, reject) => {
+    GetIcon(/*key: string*/): Promise<IconLike> {
+        return new Promise((resolve) => {
             resolve({
                 Vector: "./assets/worbl.svg"
             } as IconLike);
@@ -30,10 +28,10 @@ type Bork = {
     bork: boolean
 }
 
-type KVP<k, v> = {
-    key: k;
-    value: v;
-};
+// type KVP<k, v> = {
+//     key: k;
+//     value: v;
+// };
 
 
 @Component("list-view-test")
@@ -42,6 +40,7 @@ export class ListViewTest extends BaseComponent<DirectoryInfoLike> {
 
     public constructor() {
         super();
+        this.Render();
         this.#getFileTest().then();
 
     }
@@ -54,7 +53,7 @@ export class ListViewTest extends BaseComponent<DirectoryInfoLike> {
 
         this.Model = json as DirectoryInfoLike;
 
-        const fileList = GetComponent<FileList>(".fileView1");
+        // const fileList = GetComponent<FileList>(".fileView1");
         await Frame();
         this.Render();
 
@@ -93,11 +92,11 @@ export class ListViewTest extends BaseComponent<DirectoryInfoLike> {
     }
 
 
-    public SetParam(name: string, value: any): void {
-
+    public SetParam(/*name: string, value: any*/):void{
+    //     if (this.IsInitialized){
+    //         this.Render();
+    //     }
     }
-
-
     public readonly onChange = async (e: ChangeEvent) => {
         const select = e.target as HTMLSelectElement;
         const list = GetComponent<ListView<Bork>>(".listView1");
@@ -118,7 +117,7 @@ export class ListViewTest extends BaseComponent<DirectoryInfoLike> {
     };
     protected View(): AnyElement {
         return <>
-            <select id="listStyle" onchange={this.onChange}>
+            <select aria-label="listStyle" id="listStyle" onchange={this.onChange}>
                 <option value="Big" selected>Big</option>
                 <option value="Small" >Small</option>
                 <option value="List" >List</option>

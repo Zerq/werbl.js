@@ -3,15 +3,16 @@ const { src, dest } = require("gulp");
 
 exports.default = async function () {
     src([
-        "./dist/c/worbl/**/*.*"        
+        "./src/libs/worbl/**/*.*"        
     ],
-        { base: "./dist/c" }).pipe(dest("../werbelBasicApp/src/libs"));
+        { base: "./dist/libs/worbl" }).pipe(dest("../werblBasicApp/src/libs/worbl"));
 
     src([
-        "./dist/p/worbl/**/*.*"        
+        "./src/libs/worbl/**/*.*"        
     ],
-        { base: "./dist/p" }).pipe(dest("../werblEsBuild/src/libs")).pipe(dest("../werblEsBuildInline/src/libs"));
+        { base: "./dist/libs/worbl" }).pipe(dest(   "../werblVite/src/libs/worbl"));
 
 
 
 };
+ 

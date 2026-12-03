@@ -40,6 +40,7 @@ export class ListViewTest extends BaseComponent<DirectoryInfoLike> {
 
     public constructor() {
         super();
+        this.Render();
         this.#getFileTest().then();
 
     }

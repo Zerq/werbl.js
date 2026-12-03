@@ -1,14 +1,105 @@
-import { IOC } from "./IOC.js";//[[ts]]
-import { IComponentRegistry, IMetaDataService } from "./types.js";//[[ts]]
+import { IOC } from "./IOC.js";
+import { IComponentRegistry, IMetaDataService } from "./PsudoTypes.js";
 class jsxContext {
     static nameSpace: string | undefined = undefined;
 }
 
-export const Fragment = Symbol.for("react.fragment");
+import type { AnyElement } from "./Types.js"
 
-export namespace React {
+export class React {
 
-    export function createElement(tag: string, attributes: { [name: string]: any; }, ...children: Array<string | number | boolean | bigint | Date | HTMLElement>) {
+    static readonly #appendChild = (newElement: Element, elm: AnyElement, metaData: IMetaDataService) => {
+
+
+        if (!elm) {
+            return;
+        }
+
+        const type = metaData.Get(elm);
+
+        if (type.Name === "string") {
+            let txt = (elm as string).replace(`
+`, "\n");
+
+
+            newElement.appendChild(document.createTextNode(txt));
+            return;
+        }
+
+        if (type.Name === "number") {
+            newElement.appendChild(document.createTextNode(elm + ""));
+            return;
+        }
+
+        if (type.Name === "bigint") {
+            newElement.appendChild(document.createTextNode(elm + ""));
+            return;
+        }
+        if (type.Name === "boolean") {
+            newElement.appendChild(document.createTextNode(elm + ""));
+            return;
+        }
+
+        if (type.Name === "Date") {
+            newElement.appendChild(document.createTextNode((elm as Date).toString()));
+            return;
+        }
+
+
+        if (type.Name === "Promise") {
+            (elm as unknown as Promise<Element>).then(n => this.#appendChild(newElement, n, metaData));
+            return;
+
+        }
+
+
+
+        newElement.appendChild((elm as HTMLElement));
+
+    };
+
+    static readonly #appendChildFragment = (docFrag: DocumentFragment, child: AnyElement, metaData: IMetaDataService) => {
+        if (!child) {
+            return;
+        }
+
+        const type = metaData.Get(child);
+
+        if (type.Name === "string") {
+            docFrag.appendChild(document.createTextNode(child as string));
+            return;
+        }
+
+        if (type.Name === "number") {
+            docFrag.appendChild(document.createTextNode(child + ""));
+            return;
+        }
+
+        if (type.Name === "bigint") {
+            docFrag.appendChild(document.createTextNode(child + ""));
+            return;
+        }
+        if (type.Name === "boolean") {
+            docFrag.appendChild(document.createTextNode(child + ""));
+            return;
+        }
+
+        if (type.Name === "Date") {
+            docFrag.appendChild(document.createTextNode((child as Date).toString()));
+            return;
+        }
+
+        if (type.Name === "Promise") {
+            (child as unknown as Promise<Element>).then(n => this.#appendChildFragment(docFrag, n, metaData));
+            return;
+
+        }
+
+        docFrag.appendChild(child as HTMLElement);
+    };
+
+
+    public static createElement(tag: string, attributes: { [name: string]: any; }, ...children: Array<AnyElement>) {
         const metaData = IOC.Instance.Service(IMetaDataService);
         const componentRegistry = IOC.Instance.Service(IComponentRegistry);
 
@@ -24,41 +115,10 @@ export namespace React {
         }
 
 
-        if (tag as any === Fragment) {
+        if (tag as any === React.Fragment) {
             const docFrag = document.createDocumentFragment();
             children.forEach(child => {
-
-                if (!child) {
-                    return;
-                }
-
-                const type = metaData.Get(child);
-
-                if (type.Name === "string") {
-                    docFrag.appendChild(document.createTextNode(child as string));
-                    return;
-                }
-
-                if (type.Name === "number") {
-                    docFrag.appendChild(document.createTextNode(child + ""));
-                    return;
-                }
-
-                if (type.Name === "bigint") {
-                    docFrag.appendChild(document.createTextNode(child + ""));
-                    return;
-                }
-                if (type.Name === "boolean") {
-                    docFrag.appendChild(document.createTextNode(child + ""));
-                    return;
-                }
-
-                if (type.Name === "Date") {
-                    docFrag.appendChild(document.createTextNode((child as Date).toString()));
-                    return;
-                }
-
-                docFrag.appendChild(child as HTMLElement);
+                this.#appendChildFragment(docFrag, child, metaData);
             });
 
             return docFrag;
@@ -101,53 +161,19 @@ export namespace React {
         }
 
         children.forEach(elm => {
-            if (!elm) {
-                return;
-            }
-
-            const type = metaData.Get(elm);
-
-            if (type.Name === "string") {
-                let txt = (elm as string).replace(`
-`, "\n");
-
-
-                newElement.appendChild(document.createTextNode(txt));
-                return;
-            }
-
-            if (type.Name === "number") {
-                newElement.appendChild(document.createTextNode(elm + ""));
-                return;
-            }
-
-            if (type.Name === "bigint") {
-                newElement.appendChild(document.createTextNode(elm + ""));
-                return;
-            }
-            if (type.Name === "boolean") {
-                newElement.appendChild(document.createTextNode(elm + ""));
-                return;
-            }
-
-            if (type.Name === "Date") {
-                newElement.appendChild(document.createTextNode((elm as Date).toString()));
-                return;
-            }
-
-
-
-            newElement.appendChild((elm as HTMLElement));
-
+            this.#appendChild(newElement, elm, metaData);
         });
         return newElement;
     }
 
-    export namespace JSX {
-        function SetNameSpace(namespace: string) {
-            jsxContext.nameSpace = namespace;
-        }
+    public static readonly Fragment = Symbol.for("react.fragment");
+}
 
+
+
+
+export declare namespace React {
+    export namespace JSX {
 
         export interface IntrinsicElements {
             [name: string]: any;
@@ -156,6 +182,6 @@ export namespace React {
 }
 
 
-export function SetNameSpace(namespace: string|undefined) {
+export function SetNameSpace(namespace: string | undefined) {
     jsxContext.nameSpace = namespace;
 }

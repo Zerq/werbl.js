@@ -1,41 +1,16 @@
-import { BaseComponent } from "../../libs/worbl/BaseComponent.js";
-import { Component } from "../../libs/worbl/Component.js";
-import {  React } from "../../libs/worbl/JSX.js";
-import { Header } from "../../libs/worbl/CSS.js";
-import { AnyElement } from "../../libs/worbl/types.js";
+import { BaseComponent, Component, React, CSS } from "@werbl";
+import type { AnyElement } from "@werbl";
 
 declare type Orientation = "Vertical" | "Horizontal" | "V" | "H";
 
-@Header(<style id="Box.css" type="text/css">{`
-.Box {
-    width: 100%;
-    height: 100%;
-}
-
-.Box[data-orientation=Horizontal], .Box[data-orientation=H] {
-    display: flex;
-    flex-direction:row;
-}
-
-.Box[data-orientation=Vertical], .Box[data-orientation=V] {
-    display: flex;
-    flex-direction:column;
-}
-
-.Box>* {     
-    flex: auto;
-}
-.Box>.spring {     
-    flex-grow: 100;
-}
-    `}</style>)
+@CSS("./Box.css", import.meta)
 @Component("box")
 export class Box extends BaseComponent<Orientation> {
     protected ViewAsync?: () => Promise<AnyElement>;
     protected makeContainer(): AnyElement {
         const defaultOrientation: Orientation = "Vertical";
         const result = this.makeContainerDefault(Box, { "class": "Box", "data-orientation": defaultOrientation } as any);
-        if (result === undefined){
+        if (result === undefined) {
             throw Error("failed to make default container");
         }
         return result;

@@ -1,9 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-        <title>test</title>
-        <script type="module" src="./entry.js"></script>
+
+
+        <script type="importmap">
+        {
+        "imports": {
+            "_/": "./",
+            "@werbl": "./libs/worbl/index.js"
+        }
+        }
+        </script>
+
+
+
+
+
+
+
+        <script type="module">
+            import "./entry.js";
+        </script>
     </head>
-    <body>
-    </body>
 </html>

@@ -1,12 +1,15 @@
-import { RegisterService } from "./IOC.js";//[[ts]]
-import { IMetaDataService, AnnotationDataLike,TypeMetadataLike } from "./types.js";//[[ts]]
+import { RegisterService } from "./IOC.js";
+import { IMetaDataService } from "./PsudoTypes.js";
+
+
+import type { AnnotationDataLike, TypeMetadataLike } from "./Types.js";
 
 @RegisterService(IMetaDataService)
 class MetaDataService implements IMetaDataService {
 
     #annotations: Map<string, Array<AnnotationDataLike>> = new Map();
 
-    public GetAnnotate(typeName: string): Array<AnnotationDataLike>|undefined {
+    public GetAnnotate(typeName: string): Array<AnnotationDataLike> | undefined {
         return this.#annotations.get(typeName);
     }
 
@@ -17,7 +20,7 @@ class MetaDataService implements IMetaDataService {
 
         const list = this.#annotations.get(type);
 
-        if (list === undefined){
+        if (list === undefined) {
             throw new Error("could not get annotation list");
         }
 
@@ -33,7 +36,7 @@ class MetaDataService implements IMetaDataService {
         }
 
         const list = this.#annotations.get(type);
-        if (list === undefined){
+        if (list === undefined) {
             throw new Error("could not get annotation list");
         }
 
@@ -45,12 +48,14 @@ class MetaDataService implements IMetaDataService {
 
 
     public Get(object: unknown) {
-        let result = typeof<string>object;
+        let result = typeof object;
         if (result !== "object") {
-            return <TypeMetadataLike>{ Name: result, IsPrimitive: true };
+            return { Name: result, IsPrimitive: true } as TypeMetadataLike;
         }
 
         result = Object.getPrototypeOf(object).constructor.name;
-        return <TypeMetadataLike>{ Name: result, IsPrimitive: false };
+        return { Name: result, IsPrimitive: false } as TypeMetadataLike;
     }
 }
+
+MetaDataService;

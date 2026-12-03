@@ -1,15 +1,10 @@
-import { BaseComponent } from "../../libs/worbl/BaseComponent.js";
-import { Component } from "../../libs/worbl/Component.js";
-import { React } from "../../libs/worbl/JSX.js";
-import { Route } from "../../libs/worbl/Router.js";
-import { CSS } from "../../libs/worbl/CSS.js";
-import { PsudoInterface } from "../../libs/worbl/PsudoInterface.js";
-import { IOC, RegisterService } from "../../libs/worbl/IOC.js";
-import { AnyElement, Ctr, ISerializer } from "../../libs/worbl/types.js";
+import { BaseComponent, Component, React, Route, CSS, IOC, ISerializer } from "@werbl";
+import type { AnyElement, Ctr, } from "@werbl";
+
 
 export function RegisterHandler<T>(handler: (obj: any) => T) {
     return (ctor: Ctr<T>) => {
-        IOC.Instance.Service(ISerializer).RegisterTypeHandler(ctor.name, handler);
+        IOC.Instance.Service<ISerializer>(ISerializer).RegisterTypeHandler(ctor.name, handler);
     };
 }
 
@@ -29,7 +24,12 @@ export interface TestDataLike {
 };
 
 class TestNode {
-    public constructor(public Name: string) { }
+    public Name:string;
+
+    public constructor(name: string) { 
+        this.Name = name;
+    }
+    
     public Parent?: TestNode = undefined;
     public Children: Array<TestNode> = [];
 }
@@ -61,7 +61,7 @@ export class TestView extends BaseComponent<Map<string, () => boolean>> {
             root.Children.push(rootChild1);
             root.Children.push(rootChild2);
 
-            const ser = IOC.Instance.Service(ISerializer);
+            const ser = IOC.Instance.Service<ISerializer>(ISerializer);
             const json = ser.Serialize(root);
 
             const andBackAgain = ser.Deserialize<TestNode>(json);
@@ -76,7 +76,7 @@ export class TestView extends BaseComponent<Map<string, () => boolean>> {
             test1Data.Börk.Increment();
             test1Data.Börk.Increment();
             test1Data.Börk.Increment();
-            const ser = IOC.Instance.Service(ISerializer);
+            const ser = IOC.Instance.Service<ISerializer>(ISerializer);
             const x = ser.Serialize(test1Data);
             const y = ser.Deserialize<TestDataLike>(x);
             y.Börk.Increment();
@@ -90,7 +90,7 @@ export class TestView extends BaseComponent<Map<string, () => boolean>> {
         return this.makeContainerDefault(TestView, { tagType: "dl", class: "HomeView" });
     }
 
-    public SetParam(name: string, value: any) {
+    public SetParam(/*name: string, value: any*/) {
         if (this.IsInitialized) {
             this.Render();
         }

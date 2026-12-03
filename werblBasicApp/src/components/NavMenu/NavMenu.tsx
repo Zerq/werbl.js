@@ -1,16 +1,6 @@
-import { Component } from "../../libs/worbl/Component.js";
-import { /*Header,*/ CSS } from "../../libs/worbl/CSS.js";
-import { React } from "../../libs/worbl/JSX.js"//[[ts]]
-import { BaseComponent } from "../../libs/worbl/BaseComponent.js";
-import {  ReactElement, ReactSVGElement } from 'react';
-import { AnyElement } from "../../libs/worbl/types.js";
- 
+import { Component, CSS, React, BaseComponent } from "@werbl";
+import type { AnyElement, LinkLike } from "@werbl";
 
-export interface LinkLike {
-    Name: string;
-    Url?: string;
-    action?: (e: Event) => void;
-}
 
 export type LogoPosition = undefined | "Before" | "After" | "Above" | "Below";
 export type TitleSize = undefined | "XXS" | "XS" | "S" | "N" | "M" | "L" | "XL" | "XXL";
@@ -19,28 +9,13 @@ export type BrandingDisplayMode = undefined | "TitleOnly" | "IconOnly" | "IconAn
 export interface MenuDataLike {
     Items: Array<LinkLike>;
     Title: string;
-    Logo?: string | ReactSVGElement;
+    Logo?: string | AnyElement;
     LogoPosition: LogoPosition;
     IconSize: string;
     TitleSize: TitleSize;
     DisplayMode: BrandingDisplayMode;
 }
 
-
-
-// @Header(<style id="NavMenu.css" type="text/css">{`h1.IconBelow {
-//          img {
-//              display: block;
-//              margin-inline: auto;
-//          }
-//      }
-
-//      h1.IconAbove {
-//          img {
-//              display: block;
-//              margin-inline: auto;
-//          }
-//      }`}</style>)
 @Component("navbox")
 @CSS("./NavMenu.css", import.meta)
 export class NavMenu extends BaseComponent<MenuDataLike> {
@@ -93,11 +68,11 @@ export class NavMenu extends BaseComponent<MenuDataLike> {
     }
 
     readonly #Branding = () => {
-        if (typeof (this.Model?.Logo) === "string") { 
-            return this.#formatBranding(); 
+        if (typeof (this.Model?.Logo) === "string") {
+            return this.#formatBranding();
         }
-        else { 
-            return this.#formatInlineBranding() as unknown as ReactElement[];
+        else {
+            return this.#formatInlineBranding() as unknown as AnyElement[];
         }
     };
 
@@ -141,7 +116,7 @@ export class NavMenu extends BaseComponent<MenuDataLike> {
         if (this.Model.DisplayMode === "IconOnly") {
             const logo = this.Model.Logo as unknown as SVGElement;
             logo.style.width = this.Model.IconSize;
-           return  logo;
+            return logo;
         }
 
         return <h1 style={`width: ${this.Model.IconSize};`} class={size}>{this.Model.Title}</h1>;
@@ -183,7 +158,7 @@ export class NavMenu extends BaseComponent<MenuDataLike> {
                 <ul>
                     {...this.Model.Items.map(n => {
                         if (n.action) {
-                            return <li><a href={location.hash} onClick={(e:MouseEvent) => n.action?.(e)}>{n.Name}</a></li>;
+                            return <li><a href={location.hash} onClick={(e: MouseEvent) => n.action?.(e)}>{n.Name}</a></li>;
                         }
                         if (n.Url) {
                             return <li><a href={n.Url}>{n.Name}</a></li>;

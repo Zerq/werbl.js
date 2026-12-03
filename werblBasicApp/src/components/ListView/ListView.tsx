@@ -1,8 +1,5 @@
-import { BaseComponent } from "../../libs/worbl/BaseComponent.js";
-import { Component } from "../../libs/worbl/Component.js";
-import { React } from "../../libs/worbl/JSX.js";
-import { CSS } from "../../libs/worbl/CSS.js";
-import { AnyElement } from "../../libs/worbl/types.js";
+import { BaseComponent, Component, React, CSS } from "@werbl";
+import type { AnyElement } from "@werbl";
 
 export interface IconLike {
     Name?: string,
@@ -73,10 +70,6 @@ export interface FieldGetter<T> {
     Getter: (item: T) => any;
 }
 
-
-
-// @Header(<style id="listview.css" type="text/css">{`
-//     `}</style>)
 @CSS("./ListView.css", import.meta)
 @Component("listview")
 export class ListView<T> extends BaseComponent<ListViewModelLike<T>> {
@@ -91,14 +84,14 @@ export class ListView<T> extends BaseComponent<ListViewModelLike<T>> {
         return this.makeContainerDefault(ListView, { "class": "ListView" } as any);
     }
 
-    public set  IconSource(source:IconSouceLikeLike){
-        if (!this.Model){
-            throw new Error("model not defined");            
+    public set IconSource(source: IconSouceLikeLike) {
+        if (!this.Model) {
+            throw new Error("model not defined");
         }
         this.Model.IconSource = source;
     }
 
-    public IconPathModifier = (path:string)=> path;
+    public IconPathModifier = (path: string) => path;
 
     public SetParam(name: string, value: any) {
 
@@ -110,7 +103,7 @@ export class ListView<T> extends BaseComponent<ListViewModelLike<T>> {
             (this.Container as HTMLElement).className = value;
         }
 
-        if (name.toLocaleLowerCase() === "iconpathmodifier"){
+        if (name.toLocaleLowerCase() === "iconpathmodifier") {
             this.IconPathModifier = value;
         }
 
@@ -153,7 +146,7 @@ export class ListView<T> extends BaseComponent<ListViewModelLike<T>> {
                 {... await this.Model.Data.map(async n => {
                     const key = this.Model.GetIcon(n);
                     const icon = await this.Model.IconSource.GetIcon(key);
-                    const iconPath = this.IconPathModifier(icon.Vector ?? icon.Icon256 ?? icon.Icon128 ?? icon.Icon64 ?? icon.Icon48 ?? icon.Icon32 ?? icon.Icon16?? "");
+                    const iconPath = this.IconPathModifier(icon.Vector ?? icon.Icon256 ?? icon.Icon128 ?? icon.Icon64 ?? icon.Icon48 ?? icon.Icon32 ?? icon.Icon16 ?? "");
                     return <li>
                         <img class="icon" src={iconPath} alt={icon.Alt} />
                         <dl>
@@ -161,11 +154,11 @@ export class ListView<T> extends BaseComponent<ListViewModelLike<T>> {
                                 const title = x.Title;
                                 const content = x.Getter(n).toString();
 
-                                const titleHider:any = {};
-                                if (title === ""){
-                                    titleHider.style ="display:none";
+                                const titleHider: any = {};
+                                if (title === "") {
+                                    titleHider.style = "display:none";
                                 }
-                                 
+
 
                                 return <>
                                     <dt {...titleHider}>{title}:</dt>
@@ -191,11 +184,11 @@ export class ListView<T> extends BaseComponent<ListViewModelLike<T>> {
                                 const title = x.Title;
                                 const content = x.Getter(n).toString();
 
-                                const titleHider:any = {};
-                                if (title === ""){
-                                    titleHider.style ="display:none";
+                                const titleHider: any = {};
+                                if (title === "") {
+                                    titleHider.style = "display:none";
                                 }
-                                 
+
 
                                 return <>
                                     <dt {...titleHider}>{title}:</dt>

@@ -1,8 +1,5 @@
-import { CSS } from "../../libs/worbl/CSS.js";
-import { Component } from "../../libs/worbl/Component.js";
-import { BaseComponent } from "../../libs/worbl/BaseComponent.js";
-import { React } from "../../libs/worbl/JSX.js";
-import { AnyElement } from "../../libs/worbl/types.js";
+import { CSS,Component,BaseComponent } from "@werbl";
+import { AnyElement } from "@werbl";
 
 @CSS("./FormatCode.css", import.meta)
 @Component("format-code")
@@ -23,9 +20,9 @@ export class FormatCode extends BaseComponent<string> {
 
     protected View(): AnyElement {
         if (!this.Model) {
-            return <span></span>;
+            return "";
         }
 
-        return <>{this.Model}</>;
+        return this.Model;
     }
 }

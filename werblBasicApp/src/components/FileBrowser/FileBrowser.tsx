@@ -1,18 +1,15 @@
-import { BaseComponent } from "../../libs/worbl/BaseComponent.js";
-import { Component } from "../../libs/worbl/Component.js";
-import { React, Fragment } from "../../libs/worbl/JSX.js";
-import { CSS } from "../../libs/worbl/CSS.js";
+import { BaseComponent, Component, React, CSS } from "@werbl";
 
 export function Frame(): Promise<void> {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
         requestAnimationFrame(() => {
             resolve();
         });
     });
 }
 
-import { type ListView, IconSouceLikeLike, IconLike, ListViewRenderMode, FieldGetter, IconMetaDataLike } from "../ListView/ListView.js";
-import { AnyElement } from "../../libs/worbl/types.js";
+import { IconSouceLikeLike, ListViewRenderMode, FieldGetter, IconMetaDataLike } from "../ListView/ListView.js";
+import { AnyElement } from "../../libs/worbl/Types.js";
 
 
 type FsType = "File" | "Directory";
@@ -99,7 +96,7 @@ export class IconSource implements IconSouceLikeLike {
 
 }
 
-@CSS("./FileBrowser.css")
+@CSS("./FileBrowser.css", import.meta)
 @Component("file-browser")
 export class FileBrowser extends BaseComponent<DirectoryInfoLike> {
 

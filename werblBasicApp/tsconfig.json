@@ -11,6 +11,15 @@
         "rootDir": "./src",
         "outDir": "./wwwroot",
         "allowJs": true,
+        
+        "paths": {
+            "_/*": [
+                "./src/*"
+            ],
+            "@werbl": [
+                "./src/libs/worbl/index.ts"
+            ]
+        },
         "lib": [
             "ES2024",
             "DOM"
