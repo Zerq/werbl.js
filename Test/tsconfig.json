@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "emitDecoratorMetadata":true,
+    "experimentalDecorators": true,
+    "useDefineForClassFields": true,
+    "moduleResolution": "bundler",
+    "strict": true,
+    "sourceMap": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "jsx": "react", 
+ "skipLibCheck": true,
+    "target": "es2024",
+    "module": "es2022",
+    "paths": {
+      "_/*": [
+        "./src/*"
+      ],
+      "@werbl": [
+        "./src/libs/worbl/index.ts"
+      ]
+    },
+    "lib": [
+      "ES2023",
+      "DOM"
+    ]
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.d.ts",
+    "src/**/*.tsx",
+    "vite.config.ts",
+     "vitest.config.ts",
+     "vitest.global.ts"
+  ],
+  "exclude": ["node_modules"]
+}

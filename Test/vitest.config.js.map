@@ -1,0 +1,1 @@
+{"version":3,"file":"vitest.config.js","sourceRoot":"","sources":["vitest.config.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,YAAY,EAAE,MAAM,eAAe,CAAA;AAE5C,eAAe,YAAY,CAAC;IAC1B,IAAI,EAAE;QACF,SAAS,EAAE,CAAC,SAAS,CAAC;QACtB,aAAa,EAAC,WAAW;QACzB,SAAS,EAAC,IAAI;QACd,WAAW,EAAE,CAAC,oBAAoB,CAAC;KACtC;CACF,CAAC,CAAA"}

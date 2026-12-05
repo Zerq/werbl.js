@@ -1,8 +1,7 @@
 {
     "compileOnSave": true, //self explanatory...  though technically it transpile on save not compile on save... but same thing... kinda
     "compilerOptions": {
-     
-             "emitDecoratorMetadata": true,
+        "emitDecoratorMetadata": true,
         "experimentalDecorators": true,
         "module": "ES2022", //here we specify which version and type of javascript module we are using i picked the latest ecmascript module.
         "target": "ES2024", //here we specify what version of ecmascript i.e javascript we are targeting.. i like the latest and greatest personally
