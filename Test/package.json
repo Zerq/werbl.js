@@ -2,7 +2,7 @@
     "type": "module",
     "scripts": {
         "build": "tsc && vite build && gulp",
-        "test": "vitest"
+        "test": "vitest run --reporter=junit --outputFile=test-results.xml"
     },
     "devDependencies": {
         "@types/node": "26.6.11",
