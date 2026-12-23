@@ -1,4 +1,4 @@
-import { BaseComponent, Component, React,CSS } from "./libs/worbl/index.js";
+import { BaseComponent, Component, CSS, React } from "./libs/worbl/index.js";
 import type { AnyElement } from "./libs/worbl/index.js";
 
 @CSS("./TestSelector.css", import.meta)
@@ -29,12 +29,10 @@ export class TestSelector extends BaseComponent<null> {
     };
 
     protected View(): AnyElement {
-
         return <>
             <li>One</li>
             <li>Two</li>
             <li>Three</li>
-        </>;
+        </> as unknown as AnyElement;
     }
-
 }

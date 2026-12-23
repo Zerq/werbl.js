@@ -28,18 +28,16 @@ viteTest.test("IOC Test", () => {
 });
 
 viteTest.test("Components plus async behavior plus css imports working", async () => {
-  try {
-    await import("./TestSelector.js");
-  } catch (ex){
-
-  }
+    try {
+        await import("./TestSelector.js");
+    } catch (ex) {}
 
 
     //my work around for css not really working... 
     viteTest.expect(CSS).toBeTruthy();
     const csslink = (Array.from(document.querySelector("head")?.children!)[0] as HTMLLinkElement).href
     viteTest.expect(csslink).equal("http://localhost:3000/TestSelector.css");
- 
+
     const val: HTMLUListElement = <test-selector></test-selector>;
     viteTest.expect(val.children.length).equal(3);
     setTimeout(() => {

@@ -5,6 +5,8 @@ export default defineConfig({
       reporters: ['verbose'],
       "environment":"happy-dom",
       
+
+
  
      "environmentOptions":{
       "happyDOM": {
