@@ -2,7 +2,7 @@
   "name": "worbllib",
   "version": "1.0.0",
   "description": "SPA framework based on just core DOM features and basic typescript with basically zero dependencies only dev dependencies",
-  "main": "index.js",
+  "main": "/src/libs/worbl/index.js",
   "type": "module",
   "scripts": {
     "build": "tsc && npx gulp",

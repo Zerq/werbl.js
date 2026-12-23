@@ -1,7 +1,7 @@
 {
     "scripts": {
         "build": "tsc && tsc-path-fix && gulp",
-        "watch": "tsc --watch"
+        "test":  "cd .. && cd Test && npm run test"
     },
     "devDependencies": {
         "typescript": "7.0.2",

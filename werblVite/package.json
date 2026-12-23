@@ -1,6 +1,7 @@
 {
     "scripts": {
-        "build": "tsc && vite build && gulp"
+        "build": "tsc && vite build && gulp",
+        "test":  "cd .. && cd Test && npm run test"
     },
     "devDependencies": {
         "@types/node": "26.6.11",

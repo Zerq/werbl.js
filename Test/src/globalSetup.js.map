@@ -1,0 +1,1 @@
+{"version":3,"file":"globalSetup.js","sourceRoot":"","sources":["globalSetup.ts"],"names":[],"mappings":"AACA,OAAO,EAAE,SAAS,EAAE,MAAM,QAAQ,CAAC;AAMnC,SAAS,CAAC,GAAG,EAAE;IAIX,MAAM,CAAC,GAAsB,MAAc,EAAE,QAAQ,EAAE,QAAQ,CAAC;IAEhE,IAAI,CAAC,EAAE,CAAC;QACL,qDAAqD;IAExD,CAAC;AAGL,CAAC,CAAC,CAAA"}
