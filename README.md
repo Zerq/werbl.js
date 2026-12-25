@@ -42,9 +42,8 @@ this one runs of the native browser ecmascript module loader no bundler needed
 
 
 
-Omnicatz Werbl Webpack                        
+Omnicatz Werbl Vite                        
 
-"werbl_webpack"
-
-this one just uses webpack so you can use npm dependecies 
+Used to maintain  a webpack version but vite turnsed out to have a more reliable bundler that handles native esm models more accurately to the standard...
+so that is what i am using
 
