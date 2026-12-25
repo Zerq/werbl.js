@@ -26,9 +26,6 @@ export class ComponentRegistry implements IComponentRegistry {
         return result;
     }
 
-
-
-
     #map: Map<string, Ctr<BaseComponentLike<any>>> = new Map();
     #reverseMap: Map<Ctr<BaseComponentLike<any>>, string> = new Map();
 
@@ -43,7 +40,6 @@ export class ComponentRegistry implements IComponentRegistry {
         this.#map.set(tag, ctr);
         this.#reverseMap.set(ctr, tag);
     }
-
 
     public CreateElement<T, V extends BaseComponentLike<T>>(tag: string, params: { [name: string]: any; }, children: Array<string | boolean | number | bigint | Date | HTMLElement>): BaseComponentLike<V> | undefined {
         let ctr = this.#map.get(tag);
@@ -65,9 +61,6 @@ export class ComponentRegistry implements IComponentRegistry {
             newComponent.SetParam(key, params[key]);
         }
         newComponent.IsInitialized = true;
-
-
-        newComponent.Render();
 
         return newComponent;
     }

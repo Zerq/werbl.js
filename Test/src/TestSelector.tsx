@@ -15,9 +15,15 @@ export class TestSelector extends BaseComponent<null> {
     }
 
     protected makeContainer(): AnyElement {
-        return this.makeContainerDefault(TestSelector, { tagType: "ul" });
+        return this.makeContainerDefault(TestSelector, { tagType: "ul", class: "testclass123" });
     }
-    public SetParam(name: string, value: any): void { }
+    public SetParam(name: string, value: any): void {
+
+
+        if (this.IsInitialized) {
+            this.Render();
+        }
+    }
 
 
     protected readonly ViewAsync = async () => {
@@ -27,8 +33,11 @@ export class TestSelector extends BaseComponent<null> {
             <li>Three</li>
         </>;
     };
+    public count = 0;
 
     protected View(): AnyElement {
+        this.count++;
+
         return <>
             <li>One</li>
             <li>Two</li>

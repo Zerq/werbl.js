@@ -1,5 +1,6 @@
 import * as viteTest from "vitest";
-import { IOC, PsudoInterface, React } from "./libs/worbl/index.js";
+import { GetComponent, IOC, PsudoInterface, React } from "./libs/worbl/index.js";
+import { TestSelector } from "./TestSelector.js";
 
 //abstract class because the IOC need the "interface" to have some substance beyond traspilation
 export abstract class IBork extends PsudoInterface {
@@ -30,7 +31,7 @@ viteTest.test("IOC Test", () => {
 viteTest.test("Components plus async behavior plus css imports working", async () => {
     try {
         await import("./TestSelector.js");
-    } catch (ex) {}
+    } catch (ex) { }
 
 
     //my work around for css not really working... 
@@ -44,3 +45,15 @@ viteTest.test("Components plus async behavior plus css imports working", async (
         viteTest.expect(val.children.length).equal(1);
     }, 2000);
 });
+
+
+
+viteTest.test("render once only based on propr component implementation", async () => {
+    await import("./TestSelector.js");
+
+    viteTest.expect(CSS).toBeTruthy();
+    const val = <test-selector></test-selector> as any;
+    var testselector = val.Component as TestSelector;
+    viteTest.expect(testselector.count).equal(1);
+}, 2000);
+

@@ -1,11 +1,11 @@
 import { React,BaseComponent, GetComponent, Route, Component } from "@werbl";
-import { FieldGetter, IconLike, IconSouceLikeLike } from "_/components/ListView/ListView.js";
-import { ListViewRenderMode } from '_/components/ListView/ListView.js';
+import { FieldGetter, IconLike, IconSouceLikeLike } from "_/components/core/ListView/ListView.js";
+import { ListViewRenderMode } from '_/components/core/ListView/ListView.js';
 
-import { type ListView } from "_/components/ListView/ListView.js";
+import { type ListView } from "_/components/core/ListView/ListView.js";
 
 import { ChangeEvent } from "react";
-import { DirectoryInfoLike, FileBrowser, Frame } from "_/components/FileBrowser/FileBrowser.js";
+import { DirectoryInfoLike, FileBrowser, Frame } from "_/components/core/FileBrowser/FileBrowser.js";
 import { AnyElement } from "_/libs/worbl/Types.js";
 
 
