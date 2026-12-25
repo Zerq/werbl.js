@@ -14,8 +14,7 @@ export abstract class BasicAppRoot extends BaseComponent<unknown> {
     }
 
     public get router(): IRouter {
-        return this.#router;
-    
+        return this.#router;    
     }
 
     #router:IRouter = IOC.Instance.Service(IRouter);

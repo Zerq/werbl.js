@@ -6,15 +6,15 @@ import "./libs/worbl/ComponentRegistry.js";
 import "./libs/worbl/Router.js";
 import "./libs/worbl/Serializer.js"
 
-import "./components/NavMenu/NavMenu.js";
-import "./components/Box/Box.js";
-import "./components/TabView/TabView.js";
-import "./components/ListView/ListView.js";
-import "./components/FileBrowser/FileBrowser.js";
+import "./components/core/NavMenu/NavMenu.js";
+import "./components/core/Box/Box.js";
+import "./components/core/TabView/TabView.js";
+import "./components/core/ListView/ListView.js";
+import "./components/core/FileBrowser/FileBrowser.js";
 
-import { LogoPosition, BrandingDisplayMode, TitleSize } from "./components/NavMenu/NavMenu.js";
+import { LogoPosition, BrandingDisplayMode, TitleSize } from "./components/core/NavMenu/NavMenu.js";
 
-import "./components/FormatCode/FormatCode.js";
+import "./components/core/FormatCode/FormatCode.js";
 import "./Views/Home/HomeView.js";
 import "./Views/Components/ComponentsView.js";
 import "./Views/ListViewTest/ListViewTest.js";
