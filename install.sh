@@ -3,19 +3,16 @@
 build(){
     cd "$1"
     npm install
+    npm audit fix --force
     npm run build
     dotnet build "*.csproj"
+    dotnet new install . --force
 }
 propLib(){
     cd worblLib
     npm run build
 }
 
-
-install_template() {
-    build $1
-    dotnet new install "$1" --force
-}
 
 
 failed() {
@@ -26,9 +23,9 @@ failed() {
 
 if  failed -eq 0 ; then
     echo "---starting installation werbl Basic---"
-    install_template "./werblBasicApp"
+    build "./werblBasicApp"
     echo "---starting installation werbl Vite---"
-    install_template "./werblVite"
+    build "./werblVite"
     echo "---installation complete---"
 else
     echo "Tests failed!"

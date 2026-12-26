@@ -1,7 +1,6 @@
 {
     "scripts": {
         "test": "npx vistest"
-   
     },
     "devDependencies": {
         "@types/node": "26.6.11",
@@ -12,14 +11,14 @@
         "gulp": "5.0.0",
         "gulp-flatten": "0.4.0",
         "gulp-newer": "1.4.0",
+        "happy-dom": "21.0.4",
+        "node": "27.0.0-alpha.0.5.0",
         "typescript": "7.0.2",
         "vite": "^8.4.0",
-        "vitest": "5.0.2",
-        "happy-dom":"21.0.4",
-        "node":"27.0.0-alpha.0.5.0"
+        "vitest": "^5.1.2"
     },
     "dependencies": {
         "audit": "^0.0.6",
-        "fix": "^0.0.6"
+        "fix": "^0.0.3"
     }
 }
